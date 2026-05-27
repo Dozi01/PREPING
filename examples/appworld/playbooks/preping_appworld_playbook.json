@@ -1,0 +1,1354 @@
+{
+  "strategies": [
+    {
+      "id": "strategies-001",
+      "content": "For tasks requesting account-specific information (email, profile details, etc.): 1) Check if a dedicated app exists for the service (e.g., 'amazon', 'spotify'). 2) Use the supervisor's credentials (obtained via `apis.supervisor.show_account_passwords()`) to authenticate to that service via its login API. 3) Examine the service's API suite for account/profile information endpoints (e.g., `show_account`). 4) Retrieve the information through the service's own API to verify the data; do not assume the supervisor's main profile email is the account email without this verification.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:33:43.160663",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 69,
+        "harmful_count": 0,
+        "source_task_id": "0"
+      }
+    },
+    {
+      "id": "strategies-002",
+      "content": "For account modification tasks (e.g., updating name, email, password), first identify the specific update API (e.g., `update_account_name`, `reset_password`) rather than a general 'show' API. Check its specification to understand required parameters (like `access_token`) and which fields are optional.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:34:08.977877",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 7,
+        "harmful_count": 0,
+        "source_task_id": "1"
+      }
+    },
+    {
+      "id": "strategies-003",
+      "content": "Follow a standard workflow for profile/account updates: 1) Retrieve necessary credentials (e.g., password) from the `supervisor` app. 2) Authenticate with the service to obtain an `access_token`. 3) Call the specific update API, providing only the field(s) you intend to change. 4) Verify the change was successful by calling a 'get' API (e.g., `show_account`) after the update.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:34:08.978870",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 34,
+        "harmful_count": 0,
+        "source_task_id": "1"
+      }
+    },
+    {
+      "id": "strategies-004",
+      "content": "When using update APIs that modify specific profile fields (like `update_account_name`), you typically only need to provide the parameter for the field you are changing. Other fields (like `first_name` if you're only changing `last_name`) can be omitted.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:34:08.979691",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 4,
+        "harmful_count": 0,
+        "source_task_id": "1"
+      }
+    },
+    {
+      "id": "strategies-005",
+      "content": "When a task asks for 'first N results', simply use `page_limit=N` in the search API and return whatever results come back. Do not over-analyze or manually search for more results if the API returns fewer than N items.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:35:02.615739",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 1,
+        "harmful_count": 1,
+        "source_task_id": "4"
+      }
+    },
+    {
+      "id": "strategies-006",
+      "content": "When a task involves applying promo/coupon codes, 'apply' implies successful application. After calling the apply_promo_code_to_cart API, always verify success by checking the cart status (e.g., the `promo_valid` field in `show_cart` response). If the code fails (returns error 422 or `promo_valid` is false), investigate before concluding the task: check if the cart meets minimum purchase requirements, if the code is expired, or if it's restricted to certain products. Do not mark a task as complete after receiving a validation error without diagnosis.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:35:27.348463",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 4,
+        "harmful_count": 0,
+        "source_task_id": "5"
+      }
+    },
+    {
+      "id": "strategies-007",
+      "content": "Always check the API documentation for the exact parameter names and expected formats (e.g., `min_created_at` uses 'YYYY-MM-DD') before applying filters.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:35:46.823317",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 75,
+        "harmful_count": 0,
+        "source_task_id": "6"
+      }
+    },
+    {
+      "id": "strategies-008",
+      "content": "When counting items from a paginated API, loop through all pages until an empty result is returned to ensure a complete count.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:35:46.824176",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 78,
+        "harmful_count": 0,
+        "source_task_id": "6"
+      }
+    },
+    {
+      "id": "strategies-009",
+      "content": "Verify filter behavior by testing the API call with and without the filter to confirm it's working as intended and to understand the data landscape.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:35:46.824966",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 24,
+        "harmful_count": 0,
+        "source_task_id": "6"
+      }
+    },
+    {
+      "id": "strategies-010",
+      "content": "Use the exact date and time format specified in the API documentation for date-based filters to avoid unexpected empty results.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:35:46.825750",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 34,
+        "harmful_count": 0,
+        "source_task_id": "6"
+      }
+    },
+    {
+      "id": "strategies-011",
+      "content": "For tasks involving user-specific music libraries (e.g., 'Liked Songs'), first identify the correct API (e.g., `show_liked_songs`). Always authenticate using credentials retrieved from the `supervisor.show_account_passwords()` API.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:36:09.555111",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 33,
+        "harmful_count": 0,
+        "source_task_id": "8"
+      }
+    },
+    {
+      "id": "strategies-012",
+      "content": "For creation tasks in authenticated apps (e.g., creating projects, tasks, notes): 1) Authenticate first using credentials retrieved from `supervisor.show_account_passwords()`. 2) Check the API specification for the creation endpoint to understand required parameters and data formats (e.g., date format YYYY-MM-DD). 3) For date-based fields, calculate the date accurately, considering the current date and the task's wording (e.g., 'next Friday'). 4) After the creation call, verify the operation was successful by checking the resulting state with a 'get' API (e.g., `show_projects`, `show_tasks`). 5) Use `supervisor.complete_task()` without an `answer` parameter when no specific information needs to be returned.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:38:20.011262",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 61,
+        "harmful_count": 0,
+        "source_task_id": "11"
+      }
+    },
+    {
+      "id": "strategies-013",
+      "content": "For tasks requesting aggregate financial balances (e.g., total owed/owing in expense-splitting apps like Splitwise), identify and use dedicated balance summary APIs (e.g., `show_people_balance`). These APIs directly provide the total amounts, eliminating the need to manually sum individual transactions or loop through paginated lists. Always authenticate first and verify the response schema to extract the correct total fields (e.g., `others_owe_you`).",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:38:40.633214",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 3,
+        "harmful_count": 0,
+        "source_task_id": "12"
+      }
+    },
+    {
+      "id": "strategies-014",
+      "content": "When an API call returns a validation error (e.g., status 422), carefully parse the error message to identify the exact expected format or allowed values for parameters. Use this information to correct the input (e.g., converting day names to lowercase) before retrying, rather than guessing or assuming the format.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:39:01.823803",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 6,
+        "harmful_count": 0,
+        "source_task_id": "13"
+      }
+    },
+    {
+      "id": "strategies-015",
+      "content": "When counting items via a paginated API, after the loop that fetches pages ends (because an empty page was returned), fetch one more page with the next `page_index` to definitively confirm no more data exists. This extra verification step ensures the count is complete and guards against off-by-one errors or APIs that might return an empty page mid-list due to errors.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:39:26.823398",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 46,
+        "harmful_count": 0,
+        "source_task_id": "14"
+      }
+    },
+    {
+      "id": "strategies-016",
+      "content": "When creating a resource with a unique constraint (e.g., a note title per user), anticipate a 409 Conflict error. Have a conflict resolution strategy: 1) Search for existing items with the same identifying attribute (e.g., title). 2) If found, decide based on the task's intent: for 'create a new note', delete the existing item to allow fresh creation; for 'ensure a note exists with this content', update the existing item. 3) Proceed with the create/update operation after resolving the conflict.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:39:51.948102",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 2,
+        "harmful_count": 0,
+        "source_task_id": "15"
+      }
+    },
+    {
+      "id": "strategies-017",
+      "content": "For payment/sending money tasks (e.g., Venmo transactions): 1) Authenticate first using credentials retrieved from `supervisor.show_account_passwords()`. 2) Carefully read the transaction creation API specification to understand required vs. optional parameters. 3) To use the service balance (e.g., Venmo balance) instead of a linked payment method, omit the `payment_card_id` parameter. 4) Set `private=True` if the transaction should be private. 5) Verify success by checking the API response and optionally calling a 'show' API (e.g., `show_transaction`) to confirm details.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:40:31.263471",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 28,
+        "harmful_count": 0,
+        "source_task_id": "17"
+      }
+    },
+    {
+      "id": "strategies-018",
+      "content": "For file system tasks (listing, reading, creating files/directories): 1) Use the `file_system` app and authenticate using credentials from `supervisor.show_account_passwords()`. 2) When specifying the home directory '~', use the path '~/' as required by the API specification. 3) The `show_directory` API returns a list of full path strings; extract the basename (last component) if only names are requested. 4) To list both files and sub-directories, use `entry_type='all'` (default) and parse the mixed list, or make separate calls for `'files'` and `'directories'` and combine results.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:41:05.964660",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 38,
+        "harmful_count": 0,
+        "source_task_id": "18"
+      }
+    },
+    {
+      "id": "strategies-019",
+      "content": "For state-modification tasks (e.g., follow/unfollow, like/unlike, add/remove from library), first check the current state using a relevant 'show' or 'get' API (e.g., `show_artist_following`, `show_liked_songs`) if available. This ensures the action is necessary and aligns with the task's intent (e.g., you shouldn't try to 'unfollow' an artist you aren't already following unless the task explicitly allows it).",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:41:39.514317",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 21,
+        "harmful_count": 0,
+        "source_task_id": "19"
+      }
+    },
+    {
+      "id": "strategies-020",
+      "content": "When using the `user_email` filter in Venmo's `show_transactions` API, note that it returns transactions in both directions (sent and received) between you and that user. To count only transactions you sent to the user, you must additionally filter the results by checking that the `sender.email` matches your email and the `receiver.email` matches the target user's email. This post-filtering step is essential even when using the `direction='sent'` parameter, as the API's `user_email` filter may still include transactions where you are the receiver.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:46:36.373430",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 4,
+        "harmful_count": 0,
+        "source_task_id": "22"
+      }
+    },
+    {
+      "id": "strategies-021",
+      "content": "For file system creation tasks (or any task that only requires performing an action without returning specific data), after successful API execution, call `supervisor.complete_task()` without an `answer` parameter to mark the task as complete.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:46:57.928786",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 43,
+        "harmful_count": 1,
+        "source_task_id": "23"
+      }
+    },
+    {
+      "id": "strategies-022",
+      "content": "When counting distinct items (e.g., unique product IDs) from a paginated API response, use a set data structure to collect identifiers during the pagination loop. This ensures automatic deduplication and provides an efficient way to obtain the final unique count after all pages are processed.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:47:22.215479",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 7,
+        "harmful_count": 0,
+        "source_task_id": "24"
+      }
+    },
+    {
+      "id": "strategies-023",
+      "content": "For payment/expense recording tasks in authenticated apps (e.g., Splitwise, Venmo): 1) Authenticate first using credentials from `supervisor.show_account_passwords()`. 2) Carefully map task requirements to API parameters (e.g., `payer_email`, `receiver_email`, `amount`, `description`, `group_id`). 3) Verify the creation was successful by checking the API response and optionally calling a 'show' API (e.g., `show_payment`). 4) Use `supervisor.complete_task()` without an `answer` parameter when no specific information needs to be returned.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:47:50.064066",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 22,
+        "harmful_count": 0,
+        "source_task_id": "25"
+      }
+    },
+    {
+      "id": "strategies-024",
+      "content": "[strategies-020]: For tasks requiring a count of items matching multiple criteria (e.g., 'has attachments' and 'created in last N days'): 1) Identify the correct list/search API that supports the necessary filters (attachment, min_created_at, etc.). 2) Calculate the relative date (e.g., using datetime.timedelta) and format it exactly as required by the API (YYYY-MM-DD). 3) In the pagination loop, apply all filters in the initial API call. 4) After the loop ends (when an empty page or page with fewer items than page_limit is returned), fetch one more page with the next page_index to definitively confirm no more data exists, ensuring the count is complete.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:48:24.029418",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 6,
+        "harmful_count": 0,
+        "source_task_id": "26"
+      }
+    },
+    {
+      "id": "strategies-025",
+      "content": "When an API call with combined filters (e.g., `tags` and `pinned`) returns empty results, first test each filter independently. This isolates whether the issue is due to no data matching the combined criteria or a misunderstanding of the filter's behavior or data format. This diagnostic step confirms the data landscape before concluding the count is zero.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:48:47.404474",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 6,
+        "harmful_count": 0,
+        "source_task_id": "28"
+      }
+    },
+    {
+      "id": "strategies-026",
+      "content": "For tasks requiring identification of a specific item (e.g., 'highest order index', 'oldest date') within a complex API response that nests items across multiple fields (e.g., `no_section_tasks` and `sections` in Todoist's `show_tasks`), first examine the response schema to understand the structure. Then, aggregate all relevant items into a single list by iterating through each nested field. Finally, apply the selection criteria (e.g., `max(order_index)`) to the aggregated list to find the target item.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:52:17.869211",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 1,
+        "harmful_count": 0,
+        "source_task_id": "31"
+      }
+    },
+    {
+      "id": "strategies-027",
+      "content": "When an API returns a nested structure without pagination parameters (e.g., Todoist's `show_tasks`), assume all items are returned in a single call. Do not implement pagination loops for such APIs; instead, parse the entire response directly. Verify the absence of pagination parameters in the API specification before assuming completeness.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:52:17.870151",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 4,
+        "harmful_count": 0,
+        "source_task_id": "31"
+      }
+    },
+    {
+      "id": "strategies-028",
+      "content": "For tasks requesting payment card details for a specific order (e.g., 'last 4 digits of the payment card used for order X'): 1) Authenticate to the service (e.g., Amazon) using credentials from `supervisor.show_account_passwords()`. 2) Identify the correct order details API (e.g., `show_order`). 3) Call the API with the required `order_id` and `access_token`. 4) Extract the payment information directly from the response field (e.g., `payment_card_digits`); there is no need to cross-reference a `payment_card_id` with a separate payment cards API.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:52:44.751254",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 2,
+        "harmful_count": 0,
+        "source_task_id": "32"
+      }
+    },
+    {
+      "id": "strategies-029",
+      "content": "For tasks requesting counts of items in predefined, standard service categories (e.g., email inbox, spam, archived folders), first check if the service provides a dedicated summary API (e.g., `show_category_sizes`, `show_folder_stats`). Using such an API is more efficient and reliable than manually paginating through a list API, as it directly provides the required count. Always authenticate first using credentials from the supervisor app.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:53:10.418838",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 7,
+        "harmful_count": 0,
+        "source_task_id": "34"
+      }
+    },
+    {
+      "id": "strategies-030",
+      "content": "For note modification tasks (e.g., appending/prepending content): 1) Authenticate to the note-taking app using credentials from `supervisor.show_account_passwords()`. 2) Search for the target note by title using the app's search API, handling pagination if necessary. 3) Use the dedicated content modification API (e.g., `add_content_to_note`), ensuring the correct parameter for 'append' or 'prepend'. 4) Verify the update was successful by fetching the note details with a 'show' API. 5) Mark the task complete with `supervisor.complete_task()`.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:53:40.533410",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 26,
+        "harmful_count": 0,
+        "source_task_id": "35"
+      }
+    },
+    {
+      "id": "strategies-031",
+      "content": "For tasks requiring filtered data from APIs, always check if the API supports the required filters directly (e.g., `direction='sent'`, `private=False`). Using API-level filtering is more efficient and accurate than fetching all data and post-filtering locally, as it reduces network traffic and ensures the server's complete dataset is considered. Only resort to post-filtering when the API lacks the necessary filter parameters.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:54:09.280490",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 45,
+        "harmful_count": 0,
+        "source_task_id": "36"
+      }
+    },
+    {
+      "id": "strategies-032",
+      "content": "For group creation tasks (or any resource creation involving a list of participants/members): 1) Carefully parse the task's description of 'members' – determine if it includes the creator/user performing the action. Typically, the creator is automatically a member, so the `member_emails` (or similar) parameter should only list additional members. 2) After a successful creation API call, verify the resulting state using a 'show' or 'get' API (e.g., `show_groups`, `show_group`) to confirm all specified members are present and that details like name and description exactly match the task requirements. This guards against misinterpretations and ensures the created resource fully satisfies the task.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:54:45.404526",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 9,
+        "harmful_count": 0,
+        "source_task_id": "37"
+      }
+    },
+    {
+      "id": "strategies-033",
+      "content": "When counting items from a paginated API, set the `page_limit` parameter to its maximum allowed value (e.g., 20) to minimize the total number of API calls required to fetch all pages. This optimization reduces network overhead and execution time, especially for large datasets.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:55:09.582401",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 81,
+        "harmful_count": 0,
+        "source_task_id": "38"
+      }
+    },
+    {
+      "id": "strategies-034",
+      "content": "When a task instructs to 'include' or 'set' specific fields in an update operation, always provide those parameters in the API call, even if they appear to already match the desired values. The system may validate the explicit provision of parameters, not just the final state. Follow the task instructions literally to ensure completion.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:55:39.539637",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 7,
+        "harmful_count": 0,
+        "source_task_id": "39"
+      }
+    },
+    {
+      "id": "strategies-035",
+      "content": "For simple lookup tasks (e.g., retrieving an item by ID like an artist, song, or product): 1) Identify the specific 'show' or 'get' API (e.g., `show_artist`, `show_song`). 2) Check its specification to confirm if authentication (`access_token`) is required—many public lookup APIs do not need it. 3) Call the API directly with the required identifier (e.g., `artist_id`). This avoids unnecessary authentication steps and search API calls.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:58:23.805549",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 14,
+        "harmful_count": 0,
+        "source_task_id": "40"
+      }
+    },
+    {
+      "id": "strategies-036",
+      "content": "For state-modification tasks on user resources (e.g., disabling alarms, toggling settings): 1) Identify the correct app and its APIs through documentation exploration. 2) Authenticate to the app using credentials retrieved from `supervisor.show_account_passwords()`. 3) Locate the specific resource by searching or paginating through list APIs (e.g., `show_alarms`). 4) Use the appropriate update API (e.g., `update_alarm`), providing only the parameter(s) needed to achieve the desired state change (e.g., `enabled=False`). 5) Verify the change was successful by fetching the resource details again with a 'show' API. 6) Mark the task complete with `supervisor.complete_task()`.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:58:52.968308",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 14,
+        "harmful_count": 0,
+        "source_task_id": "41"
+      }
+    },
+    {
+      "id": "strategies-037",
+      "content": "When using dedicated balance summary APIs (e.g., `show_person_balance`) for aggregate 'amount owed' queries, carefully examine the response schema. The `total` field typically represents the net amount, and the `direction` field (e.g., 'you_owe_them', 'they_owe_you') indicates who owes whom. For a task asking 'total amount I owe to X', if the direction is 'you_owe_them', the `total` is the answer. If the direction is 'they_owe_you', the amount you owe is zero (or you could return 0). Do not manually sum the breakdown; use the provided `total` as it is the authoritative net figure.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:59:23.023915",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 1,
+        "harmful_count": 0,
+        "source_task_id": "42"
+      }
+    },
+    {
+      "id": "strategies-038",
+      "content": "For creation tasks where the resource has identifiable attributes (like a unique name or specific color), after a successful creation API call, verify the resource's existence and correctness by using a search API (e.g., `search_labels`) with filters matching the intended attributes (e.g., `query='Important'`, `color='blue'`). This ensures the created resource exactly matches the task's specifications and is visible in the user's account.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:59:49.835210",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 2,
+        "harmful_count": 0,
+        "source_task_id": "43"
+      }
+    },
+    {
+      "id": "strategies-039",
+      "content": "For tasks requesting information about a product or item (e.g., seller name, product details): 1) Identify the primary lookup API for the item (e.g., `show_product`). 2) Examine its response schema to find the identifier for the related entity (e.g., `seller_id`). 3) Chain a subsequent API call to the related entity's detail endpoint (e.g., `show_seller`) using the retrieved identifier. 4) Note that read-only lookup APIs for public information often do not require authentication; always verify parameter requirements in the API specification.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:00:18.433701",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 7,
+        "harmful_count": 0,
+        "source_task_id": "44"
+      }
+    },
+    {
+      "id": "strategies-040",
+      "content": "For state-modification tasks (e.g., pin/unpin, follow/unfollow), after checking the current state, if the state already matches the desired target, the task can be considered complete. Proceeding with the update API call is safe and typically idempotent (it will succeed without changing the state). This avoids over-analysis while ensuring the system reaches the correct final state.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:00:53.894710",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 12,
+        "harmful_count": 0,
+        "source_task_id": "45"
+      }
+    },
+    {
+      "id": "strategies-041",
+      "content": "For tasks requesting account-specific financial information like balances, follow this proven pattern: 1) Identify the service's dedicated app, 2) Look for a direct balance/account summary API (e.g., `show_venmo_balance`, `show_account`) rather than calculating from transactions, 3) Authenticate using credentials from `supervisor.show_account_passwords()`, 4) Call the balance API with the obtained access token. This approach is efficient and reliable compared to manual calculation from transaction history.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:01:22.478732",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 10,
+        "harmful_count": 0,
+        "source_task_id": "46"
+      }
+    },
+    {
+      "id": "strategies-042",
+      "content": "For state-modification tasks that add an item to a user's library (e.g., 'add song to library', 'add album to library'): 1) Authenticate to the service using credentials from `supervisor.show_account_passwords()`. 2) Identify and call the dedicated 'add' API (e.g., `add_song_to_library`). 3) Verify the operation was successful by calling the corresponding 'show' or 'get' API (e.g., `show_song_library`) to confirm the item is present. 4) If the task only required performing the action (and not returning specific data), mark it complete using `supervisor.complete_task()` without an `answer` parameter.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:01:54.647583",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 7,
+        "harmful_count": 0,
+        "source_task_id": "49"
+      }
+    },
+    {
+      "id": "strategies-043",
+      "content": "For tasks requiring aggregate calculations (e.g., average, sum, count) from a paginated list API: 1) Identify the correct list API that provides the required data points (e.g., `show_album_reviews` for ratings). 2) Use the maximum allowed `page_limit` to minimize API calls. 3) Loop through all pages until an empty page is returned to collect all items. 4) Extract the relevant numerical values from the response objects (e.g., `review['rating']`). 5) Perform the calculation (sum, count, average) and apply any required formatting (e.g., rounding to two decimal places) as specified in the task.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:04:43.834786",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 19,
+        "harmful_count": 0,
+        "source_task_id": "50"
+      }
+    },
+    {
+      "id": "strategies-044",
+      "content": "When an API returns zero results for a query that is expected to have data, perform cross-validation: 1) Check if related APIs (e.g., `show_orders` for subscription purchases) might contain the same data under a different schema. 2) Verify all parameter requirements, defaults, and formats (e.g., date ranges, boolean flags) are correct. 3) Test the API with minimal or no filters to understand the baseline data landscape. 4) Re-examine the task's wording to ensure the correct data source (e.g., 'Prime subscriptions' vs. 'Prime product orders') is being queried. Only conclude a count is zero after this validation process.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:05:49.216035",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 6,
+        "harmful_count": 0,
+        "source_task_id": "52"
+      }
+    },
+    {
+      "id": "strategies-045",
+      "content": "For tasks requesting the total amount transferred from payment cards to a service balance (e.g., Venmo balance), identify and use the service's dedicated transfer history API (e.g., `show_bank_transfer_history`). Filter by the appropriate transfer type (e.g., `transfer_type='card_to_venmo'`). Paginate through all results to sum the `amount` fields. If the API returns empty results, the total is zero. Always authenticate first using credentials from `supervisor.show_account_passwords()`.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:06:49.569930",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 1,
+        "harmful_count": 0,
+        "source_task_id": "56"
+      }
+    },
+    {
+      "id": "strategies-046",
+      "content": "When an API lacks a specific filter required by the task (e.g., creation year, a particular tag value), implement a pagination loop to fetch all items, then filter the results locally based on the relevant field(s). Always verify the data format (e.g., ISO datetime string 'YYYY-MM-DDTHH:MM:SS') to ensure your local filtering logic is correct. After filtering, consider a sanity check (e.g., examining unique values in the filtered field) to confirm the result is plausible.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:07:12.703014",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 15,
+        "harmful_count": 0,
+        "source_task_id": "58"
+      }
+    },
+    {
+      "id": "strategies-047",
+      "content": "For tasks that require checking a user's relationship to an entity (e.g., following an artist, liking a song) where the entity must first be identified by name: 1) Use the service's public search/lookup API (e.g., `search_artists`, `search_songs`) to find the entity's unique identifier. These APIs often do not require authentication. 2) Then, use the authenticated state-check API (e.g., `show_artist_following`, `show_song_privates`) with the retrieved identifier and a valid `access_token` to determine the user-specific status. This two-step approach is more efficient than searching through paginated user-specific lists.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:09:23.228947",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 11,
+        "harmful_count": 0,
+        "source_task_id": "60"
+      }
+    },
+    {
+      "id": "strategies-048",
+      "content": "For tasks requiring a count of distinct values from a specific field in a paginated API response (e.g., unique product types): 1) Paginate through the API using the maximum allowed `page_limit`. 2) During the loop, extract the target field value from each item and add it to a Python `set` data structure. This ensures automatic deduplication. 3) After processing all pages, the length of the set is the count of distinct values.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:09:46.610509",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 4,
+        "harmful_count": 0,
+        "source_task_id": "61"
+      }
+    },
+    {
+      "id": "strategies-049",
+      "content": "For file system tasks that involve compressing a directory and then deleting the original, use the `compress_directory` API with the `delete_directory=True` parameter. This performs both operations atomically, ensuring the directory is only deleted if compression succeeds. Specify the `compressed_file_path` to control the output location and use `overwrite=True` if replacing an existing archive. After the call, verify the source directory is gone and the archive file exists to confirm task completion.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:10:09.733308",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 4,
+        "harmful_count": 0,
+        "source_task_id": "62"
+      }
+    },
+    {
+      "id": "strategies-050",
+      "content": "For tasks requiring the sum of a specific numeric field (e.g., paid_amount) across all items in a filtered, paginated list from an authenticated service: 1) Authenticate to the service using credentials from supervisor.show_account_passwords(). 2) Identify the correct list/search API that supports the necessary filters (e.g., group_id). 3) Use the maximum allowed page_limit to minimize API calls. 4) Loop through all pages until an empty page is returned, extracting the target numeric field from each item. 5) Sum the extracted values. 6) Verify completeness by fetching one more page after the loop ends to confirm no data was missed. This approach is efficient and ensures an accurate total.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:11:50.743130",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 16,
+        "harmful_count": 0,
+        "source_task_id": "65"
+      }
+    },
+    {
+      "id": "strategies-051",
+      "content": "For contact update tasks (e.g., updating address, relationship): 1) Identify the correct app for managing contacts (e.g., 'phone'). 2) Authenticate to the app using credentials retrieved from `supervisor.show_account_passwords()`. 3) Locate the target contact using a search API (e.g., `search_contacts`) with appropriate filters (name, etc.). 4) Use the dedicated update API (e.g., `update_contact`), providing only the parameter(s) you intend to change (e.g., `work_address`, `relationships`). 5) Verify the change was successful by fetching the contact details again with a 'search' or 'get' API. 6) If the task only required performing the action (and not returning specific data), mark it complete using `supervisor.complete_task()` without an `answer` parameter.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:12:13.151109",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 4,
+        "harmful_count": 0,
+        "source_task_id": "66"
+      }
+    },
+    {
+      "id": "strategies-052",
+      "content": "For tasks involving filtering by relationships (e.g., 'friends', 'followers'), always verify the relationship status using the service's dedicated APIs (e.g., `search_friends`, `show_profile`). Do not assume all users have the required relationship based solely on transaction data. After fetching candidate items (e.g., transactions), cross-reference the involved users with the relationship API to filter only those with the correct status. This ensures the result aligns with the task's intent, especially when the primary API lacks direct relationship filters.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:12:48.461832",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 7,
+        "harmful_count": 0,
+        "source_task_id": "67"
+      }
+    },
+    {
+      "id": "strategies-053",
+      "content": "For tasks requiring filtering by ownership (e.g., 'playlists I own') where the API lacks a direct `owner_email` parameter: 1) Use available filters (like `is_public`) to reduce the dataset. 2) Paginate through all results. 3) Inspect the response schema to identify the correct nested field for ownership (e.g., `owner['email']`). 4) Apply local filtering on that field. This approach ensures accurate counts when server-side filtering is not available.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:13:34.886671",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 1,
+        "harmful_count": 0,
+        "source_task_id": "69"
+      }
+    },
+    {
+      "id": "strategies-054",
+      "content": "For tasks counting financial transfers (e.g., from payment cards to service balance) where the dedicated transfer history API returns zero results, cross-validate by checking the service's transaction APIs (e.g., `show_transactions`). Transfers may be recorded as transactions with a specific type or description (e.g., 'Add money from card'). Examine the transaction API's response schema for fields indicating a transfer (like `transaction_type` or `description`). If found, filter and count those transactions. This ensures the count is accurate even if the data resides in a different endpoint.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:20:05.919851",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 0,
+        "harmful_count": 0,
+        "source_task_id": "72"
+      }
+    },
+    {
+      "id": "strategies-055",
+      "content": "For creation tasks where duplicate resource names (e.g., task titles, note titles, playlist names) might exist, assess the task's intent. If the task explicitly requires a 'new' or 'additional' item (e.g., 'add a new task titled X'), proceed with creation even if an item with the same name already exists, as duplicates are typically allowed by the system. Only avoid duplication if the task implies uniqueness (e.g., 'ensure a task titled X exists' or 'create a unique label'). After creation, verify the new item's distinct attributes (like ID, creation time) to confirm it's a separate entity.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:20:30.575469",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 2,
+        "harmful_count": 0,
+        "source_task_id": "73"
+      }
+    },
+    {
+      "id": "strategies-056",
+      "content": "For file system decompression tasks (e.g., extracting a .tar or .zip archive): 1) Use the `decompress_file` API. 2) Format the `compressed_file_path` correctly, using '~/' for the home directory. 3) To keep the original archive, explicitly set `delete_compressed_file=False`. 4) Use the `decompressed_directory_path` parameter to specify a custom extraction location (e.g., '~/backups/phone_backup'). 5) Authenticate to the file_system app using credentials from `supervisor.show_account_passwords()`.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:20:58.092626",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 2,
+        "harmful_count": 0,
+        "source_task_id": "75"
+      }
+    },
+    {
+      "id": "strategies-057",
+      "content": "For tasks requesting aggregated feature information across a category of items (e.g., available colors for all products of a specific type), first look for dedicated aggregation APIs (e.g., `show_product_feature_choices`). These APIs directly provide the required list of distinct values (colors, sizes, sellers) without requiring pagination through individual items. They often do not require authentication for public data, making them the most efficient and reliable source for such queries.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:22:13.950276",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 2,
+        "harmful_count": 0,
+        "source_task_id": "78"
+      }
+    },
+    {
+      "id": "strategies-058",
+      "content": "For public information lookup tasks (e.g., product details, seller names, artist profiles), always verify the API specification to determine if authentication (`access_token`) is required. Many public lookup APIs do not require authentication, allowing you to call them directly with the identifier (e.g., `product_id`, `seller_id`). This approach is more efficient than automatically authenticating, as it avoids unnecessary login steps and token management. Only authenticate if the API specification explicitly requires it or if the task involves account-specific data.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:26:17.852671",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 19,
+        "harmful_count": 0,
+        "source_task_id": "80"
+      }
+    },
+    {
+      "id": "strategies-059",
+      "content": "For task assignment operations in collaborative project/task management apps (e.g., Todoist): 1) Identify the correct assignment API (e.g., `assign_or_unassign_task`). 2) Before assignment, verify the task's current assignee using a 'show' API (e.g., `show_task`). 3) Call the assignment API with the target collaborator's email. 4) After a successful API response, verify the assignment was applied by fetching the task details again to confirm the new assignee. This ensures the task's intent is met and the system state is correctly updated.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:26:53.510661",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 4,
+        "harmful_count": 0,
+        "source_task_id": "82"
+      }
+    },
+    {
+      "id": "strategies-060",
+      "content": "For tasks that involve creating a new resource (e.g., playlist, project, note) and then populating it with items from a search or list (e.g., songs, tasks, contacts), follow this integrated workflow: 1) Authenticate to the service using credentials from `supervisor.show_account_passwords()`. 2) Create the resource using the dedicated creation API, setting all required attributes (title, privacy, etc.) as per the task. 3) Retrieve the necessary items by calling the appropriate search or list API, applying any filters (e.g., query, page_limit) to get the target items. 4) For each target item, call the relevant addition API (e.g., `add_song_to_playlist`) to link it to the newly created resource. 5) Verify the final state by fetching the resource details with a 'show' API to confirm the creation and the presence of the added items. This approach ensures all steps are executed in the correct order and the outcome matches the task requirements.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:28:07.483493",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 13,
+        "harmful_count": 0,
+        "source_task_id": "84"
+      }
+    },
+    {
+      "id": "strategies-061",
+      "content": "When using combined filters in an API (e.g., `user_email` and `direction` in Venmo's `show_transactions`) that return empty results, first test each filter independently to understand the API's behavior and confirm the data landscape. This diagnostic step helps determine whether the empty result is due to no data matching the combined criteria or a misunderstanding of how the filters interact. For instance, `user_email` alone returns transactions in both directions; adding `direction='sent'` may further restrict results. Testing independently clarifies the filter's effect and ensures accurate interpretation before concluding the count is zero.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:28:57.531139",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 7,
+        "harmful_count": 0,
+        "source_task_id": "87"
+      }
+    },
+    {
+      "id": "strategies-062",
+      "content": "For creation tasks involving APIs with enumerated string parameters (e.g., days of the week, months), always verify the exact case and spelling required by the API specification. Validation errors (status 422) often indicate case mismatch (e.g., 'Monday' vs 'monday'). Parse the error message to identify allowed values and adjust the input accordingly before retrying.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:29:43.938797",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 4,
+        "harmful_count": 0,
+        "source_task_id": "88"
+      }
+    },
+    {
+      "id": "strategies-063",
+      "content": "After successfully creating a resource (e.g., alarm, task, note), verify its existence and correctness by calling a corresponding 'show' or 'get' API (e.g., `show_alarms`, `show_tasks`). This ensures the resource was created with the intended parameters and is visible in the user's account, providing a final validation step before marking the task complete.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:29:43.940691",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 36,
+        "harmful_count": 0,
+        "source_task_id": "88"
+      }
+    },
+    {
+      "id": "strategies-064",
+      "content": "For simple lookup tasks using a dedicated 'show' or 'get' API (e.g., `show_order`), after obtaining the response, carefully examine its schema to identify the exact field containing the requested information (e.g., `paid_amount`). This ensures accurate data extraction and prevents errors from misinterpreting nested or similarly named fields in the response object.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:30:07.307838",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 13,
+        "harmful_count": 0,
+        "source_task_id": "89"
+      }
+    },
+    {
+      "id": "strategies-065",
+      "content": "For counting items from paginated APIs in authenticated services (e.g., liked songs, playlists), after the pagination loop ends (when an empty page or page with fewer items than page_limit is returned), fetch one more page with the next page_index to definitively confirm no more data exists. This extra verification step ensures the count is complete and guards against off-by-one errors or APIs that might return an empty page mid-list due to errors. Always use the maximum allowed page_limit to optimize performance and minimize API calls.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:32:08.372462",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 51,
+        "harmful_count": 0,
+        "source_task_id": "90"
+      }
+    },
+    {
+      "id": "strategies-066",
+      "content": "For APIs with specific format requirements (e.g., enumerated strings like days of the week, time formats), always check the playbook's API-specific sections ([apis-XXX]) first. These sections contain verified, concrete details about parameter formats (e.g., 'repeat_days expects lowercase day names') that are more reliable than inferring from general strategies or guessing. This ensures correct parameter formatting and avoids validation errors.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:32:54.633669",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 5,
+        "harmful_count": 0,
+        "source_task_id": "91"
+      }
+    },
+    {
+      "id": "strategies-067",
+      "content": "For Venmo payment tasks specifically: 1) To use the Venmo balance as the funding source, ensure the `payment_card_id` parameter is omitted from the `create_transaction` call. 2) While the `private` parameter defaults to `False` (public), explicitly setting `private=False` ensures the transaction visibility matches the task requirement. 3) After a successful transaction creation, verify the details (amount, description, privacy, parties) by calling the `show_transaction` API with the returned `transaction_id`. This provides a final confirmation that the task was executed correctly.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:33:53.401605",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 22,
+        "harmful_count": 0,
+        "source_task_id": "93"
+      }
+    },
+    {
+      "id": "strategies-068",
+      "content": "For file system tasks requiring filtering by file extension (e.g., '.pdf', '.txt'), note that the `substring` parameter in `show_directory` searches the entire path string. To accurately count or list files with a specific extension, fetch all files (using `entry_type='files'`) and then filter the resulting list locally by checking if each path string ends with the target extension (case-insensitive). This approach is more precise than relying on the `substring` filter for extension-based queries.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:34:15.296750",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 4,
+        "harmful_count": 0,
+        "source_task_id": "94"
+      }
+    },
+    {
+      "id": "strategies-069",
+      "content": "For creation tasks in authenticated apps (e.g., creating a task, note, project): 1) Authenticate first using credentials from `supervisor.show_account_passwords()`. 2) Identify the target resource (e.g., a specific project, folder) using the app's list or search APIs. 3) Call the creation API with the exact parameters and formats specified in the documentation. 4) Verify the creation was successful by calling a corresponding 'get' or 'show' API to confirm the new item's presence and attributes. 5) Mark the task complete with `supervisor.complete_task()` (without an `answer` parameter if no specific data needs returning). This workflow ensures reliable and verifiable task completion.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:34:42.485861",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 45,
+        "harmful_count": 0,
+        "source_task_id": "95"
+      }
+    },
+    {
+      "id": "strategies-070",
+      "content": "For creation tasks where the task specifies detailed content or specific fields (e.g., note content, tags, pinned status), after a successful creation API call, verify the resource using the dedicated 'show' or 'get' API (e.g., `show_note`). This API returns the complete resource object, including all fields. Do not rely solely on search or list APIs for verification, as they may omit critical fields like content or provide incomplete data. This ensures the created resource exactly matches all task requirements.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:36:03.087907",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 30,
+        "harmful_count": 0,
+        "source_task_id": "97"
+      }
+    },
+    {
+      "id": "strategies-071",
+      "content": "When a task specifies a parameter (e.g., description, color, due date) that appears unsupported by the primary creation/update API, do not assume the feature is unavailable or silently accept partial completion. First, thoroughly examine the API documentation for related endpoints (e.g., update APIs, dedicated field-setting APIs) that might support the parameter. Second, consider if the parameter might be accepted in a different format (e.g., within a JSON `metadata` field). Third, if the feature is genuinely unsupported, explicitly note this limitation in your verification step (e.g., log a message) and proceed with the supported parameters. This ensures you address all explicit task requirements, not just the easily implementable ones.",
+      "section": "strategies",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:37:05.940932",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 1,
+        "harmful_count": 0,
+        "source_task_id": "99"
+      }
+    }
+  ],
+  "code_snippets": [
+    {
+      "id": "code_snippets-001",
+      "content": "To count all items in a paginated list (e.g., liked songs), use a while loop that increments `page_index` until an empty page or a page with fewer items than `page_limit` is returned. Example: `while True: page = api.call(page_index=idx); if not page or len(page) < limit: break; total += len(page); idx += 1`",
+      "section": "code_snippets",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:36:09.556206",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 100,
+        "harmful_count": 0,
+        "source_task_id": "8"
+      }
+    },
+    {
+      "id": "code_snippets-002",
+      "content": "[code_snippets-002]: To count all items from a paginated API that match specific filters (e.g., date range and a boolean flag), use a loop that applies the filters and includes an extra verification fetch. Example for Gmail threads with attachments created after a certain date:\nimport datetime\naccess_token = 'your_token'\nmin_date = (datetime.date.today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d')\npage_index = 0\npage_limit = 20\ntotal = 0\nwhile True:\n    page = apis.gmail.show_inbox_threads(access_token=access_token, attachment=True, min_created_at=min_date, page_index=page_index, page_limit=page_limit)\n    if not page:\n        break\n    total += len(page)\n    if len(page) < page_limit:\n        break\n    page_index += 1\n# Verification step: fetch one more page\nextra_page = apis.gmail.show_inbox_threads(access_token=access_token, attachment=True, min_created_at=min_date, page_index=page_index+1, page_limit=page_limit)\nif extra_page:\n    total += len(extra_page)\nprint(total)",
+      "section": "code_snippets",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:48:24.030541",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 41,
+        "harmful_count": 0,
+        "source_task_id": "26"
+      }
+    }
+  ],
+  "pitfalls": [
+    {
+      "id": "pitfalls-001",
+      "content": "Do not assume authentication requirements (like `access_token`) are needed for an API just because you logged into the app or because other APIs in the same app require it. Each API's parameter list in its specification is the sole source of truth. For example, `amazon.show_product_reviews` does not require an `access_token` even though `amazon.login` provides one.",
+      "section": "pitfalls",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:34:29.826547",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 69,
+        "harmful_count": 0,
+        "source_task_id": "2"
+      }
+    },
+    {
+      "id": "pitfalls-002",
+      "content": "Avoid debugging apparent inconsistencies in API search results (e.g., different result counts between filtered and unfiltered searches) unless they directly prevent task completion. Trust the API to return correct results for the given criteria.",
+      "section": "pitfalls",
+      "tag": "harmful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:35:02.617676",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 0,
+        "harmful_count": 1,
+        "source_task_id": "4"
+      }
+    },
+    {
+      "id": "pitfalls-003",
+      "content": "Failing to handle pagination will result in an incomplete count. Always check the API specification for `page_index` and `page_limit` parameters and implement a loop to fetch all pages.",
+      "section": "pitfalls",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:36:09.557058",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 81,
+        "harmful_count": 1,
+        "source_task_id": "8"
+      }
+    },
+    {
+      "id": "pitfalls-004",
+      "content": "When performing state-modification actions, do not assume an API error (like a 422 status) always means task failure. Diagnose the error message: it may indicate the desired state is already achieved (e.g., 'You are already not following this artist'). In such cases, the task may still be considered complete. However, if the error suggests a precondition was not met (e.g., 'Artist not found'), it is a failure.",
+      "section": "pitfalls",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:41:39.515837",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 9,
+        "harmful_count": 1,
+        "source_task_id": "19"
+      }
+    },
+    {
+      "id": "pitfalls-005",
+      "content": "When an API error indicates an action is impossible due to system constraints (e.g., 'owner cannot be removed'), treat it as a task failure rather than assuming completion. Distinguish between errors that mean the desired state is already achieved (task complete) and errors that mean the task cannot be performed (task failed). Always align with the ground truth result when available.",
+      "section": "pitfalls",
+      "tag": "harmful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:05:18.749419",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 0,
+        "harmful_count": 1,
+        "source_task_id": "51"
+      }
+    },
+    {
+      "id": "pitfalls-006",
+      "content": "Do not assume parameter formats (e.g., case, spelling, structure) for an API based on general strategies or intuition. Always verify the exact format by checking the playbook's API-specific documentation ([apis-XXX] sections) or the API specification via `apis.api_docs.show_api_doc()`. Incorrect formats (like 'Tuesday' vs 'tuesday') will cause validation errors (e.g., status 422) and task failure.",
+      "section": "pitfalls",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:32:54.634881",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 56,
+        "harmful_count": 0,
+        "source_task_id": "91"
+      }
+    }
+  ],
+  "apis": [
+    {
+      "id": "apis-001",
+      "content": "The `supervisor.complete_task()` API's `answer` parameter must be a string, number, or integer. If your answer is a list (e.g., product IDs), convert it to a comma-separated string or another appropriate single-value format before passing.",
+      "section": "apis",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:35:02.616863",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 42,
+        "harmful_count": 0,
+        "source_task_id": "4"
+      }
+    },
+    {
+      "id": "apis-002",
+      "content": "`apis.spotify.show_liked_songs()` returns a list of song objects. The response schema for success is a list of dictionaries containing `song_id`, `title`, `album_id`, `album_title`, `duration`, `artists`, and `liked_at`. It requires an `access_token` and supports pagination via `page_index` and `page_limit` (default 5, max 20).",
+      "section": "apis",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:36:09.557864",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 20,
+        "harmful_count": 0,
+        "source_task_id": "8"
+      }
+    },
+    {
+      "id": "apis-003",
+      "content": "`apis.file_system.show_directory()` returns a list of path strings (not objects). The response schema for success is a list of strings, where each string is a full absolute path (e.g., '/home/user/dir/'). Directories are indicated by a trailing slash. It requires an `access_token` and supports parameters `directory_path` (default '/'), `substring`, `entry_type` ('all', 'files', 'directories'), and `recursive` (default true).",
+      "section": "apis",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T19:41:05.965560",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 35,
+        "harmful_count": 0,
+        "source_task_id": "18"
+      }
+    },
+    {
+      "id": "apis-004",
+      "content": "The `query` parameter in `apis.gmail.show_inbox_threads()` performs a substring search across email thread fields, including the subject line. For tasks requiring a count of threads with a specific word or phrase in the subject, using the `query` parameter with that word (e.g., `query='Invoice'`) is the correct approach. It is more efficient and accurate than fetching all threads and filtering locally.",
+      "section": "apis",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:10:50.052641",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 15,
+        "harmful_count": 0,
+        "source_task_id": "63"
+      }
+    },
+    {
+      "id": "apis-005",
+      "content": "The `apis.phone.create_alarm()` API's `repeat_days` parameter expects lowercase day names (e.g., 'monday', 'tuesday', etc.). The API returns a 422 validation error if the values are not in the correct case. The response schema for success includes `message` and `alarm_id`. Always authenticate first using an `access_token` obtained from `phone.login()`.",
+      "section": "apis",
+      "tag": "helpful",
+      "version": 1,
+      "embedding": null,
+      "metadata": {
+        "created_at": "2026-04-06T20:29:43.939782",
+        "last_accessed": null,
+        "usage_count": 0,
+        "helpful_count": 9,
+        "harmful_count": 0,
+        "source_task_id": "88"
+      }
+    }
+  ]
+}
