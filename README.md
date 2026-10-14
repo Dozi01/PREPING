@@ -1,17 +1,24 @@
-# 🧠 PREPING: Building Agent Memory without Tasks
+# 🧠 PREPING: Zero-Task Agent Memory Construction via Self-Practice
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-Visit-2563eb?style=for-the-badge&logo=githubpages&logoColor=white)](https://dozi01.github.io/preping-project-page/)
 [![arXiv](https://img.shields.io/badge/arXiv-2605.13880-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2605.13880)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Paper-ffcc4d?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/papers/2605.13880)
 
-PREPING is a framework for **pre-task memory construction**: building reusable procedural memory for a tool-using agent before any target-environment task data are available.
+**Accepted at NeurIPS 2026.**
 
-It generates synthetic practice tasks, executes them in the environment, validates the resulting trajectories, and distills reliable experience into a playbook memory for deployment.
+## 🧠 Overview
+
+AI agents increasingly use command-line interfaces and tools connected through the Model Context Protocol (MCP), yet they often lack the practical experience needed to work effectively in unfamiliar environments. Existing approaches build memory from human-prepared examples or interactions with users, leaving agents unprepared when neither is available.
+
+We introduce PREPING, which lets agents prepare before receiving their first user task. Agents generate and attempt their own practice tasks, then turn useful experience into procedural memory: a reusable guide to operating the tools. PREPING tracks previous practice to explore unfamiliar capabilities and checks whether generated tasks are feasible before storing lessons from them.
+
+Across three evaluation environments, it improves task performance over agents without such memory. These findings suggest that guided practice can help agents use unfamiliar tools more effectively from the outset, reducing reliance on human-prepared examples.
 
 ![PREPING method](assets/method.png)
 
 ## ✨ News
 
+- 🎉 2026-09-25: PREPING has been accepted to NeurIPS 2026!
 - 🎉 2026-05-27: Released the PREPING code, AppWorld experiment scripts, and an example constructed playbook.
 
 ## 🚀 Installation
@@ -91,9 +98,10 @@ PREPING/
 ## 📚 Citation
 
 ```bibtex
-@misc{choi2026preping,
-  title  = {PREPING: Building Agent Memory without Tasks},
+@inproceedings{choi2026preping,
+  title  = {{PREPING}: Zero-Task Agent Memory Construction via Self-Practice},
   author = {Choi, Yumin and Park, Sangwoo and Kang, Minki and Baek, Jinheon and Hwang, Sung Ju},
+  booktitle = {Advances in Neural Information Processing Systems},
   year   = {2026},
   eprint = {2605.13880},
   archivePrefix = {arXiv},
