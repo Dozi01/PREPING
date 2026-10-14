@@ -4,8 +4,6 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2605.13880-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2605.13880)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Paper-ffcc4d?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/papers/2605.13880)
 
-**Accepted at NeurIPS 2026.**
-
 ## 🧠 Overview
 
 AI agents increasingly use command-line interfaces and tools connected through the Model Context Protocol (MCP), yet they often lack the practical experience needed to work effectively in unfamiliar environments. Existing approaches build memory from human-prepared examples or interactions with users, leaving agents unprepared when neither is available.
@@ -103,8 +101,6 @@ PREPING/
   author = {Choi, Yumin and Park, Sangwoo and Kang, Minki and Baek, Jinheon and Hwang, Sung Ju},
   booktitle = {Advances in Neural Information Processing Systems},
   year   = {2026},
-  eprint = {2605.13880},
-  archivePrefix = {arXiv},
   url    = {https://arxiv.org/abs/2605.13880}
 }
 ```
